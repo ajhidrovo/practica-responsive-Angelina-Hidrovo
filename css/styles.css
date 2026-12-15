@@ -1,0 +1,686 @@
+/* Configuración global: elimina márgenes y rellenos predeterminados y unifica el modelo de caja. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+/* Variables CSS: centraliza la paleta de colores del sitio. */
+:root {
+    --ink: #211d1a;
+    --cream: #f5f1e9;
+    --gold: #c28b43;
+    --muted: #77716a;
+    --white: #fff
+}
+
+/* Activa el desplazamiento suave entre secciones. */
+html {
+    scroll-behavior: smooth
+}
+
+/* Define la tipografía, los colores y el interlineado generales. */
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.65
+}
+
+/* Elimina la decoración predeterminada de los enlaces. */
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+/* Ajusta las imágenes a su contenedor conservando sus proporciones mediante recorte. */
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+/* Limita el ancho del contenido y lo centra horizontalmente. */
+.container {
+    width: min(1160px, calc(100% - 48px));
+    margin: auto
+}
+
+/* Portada principal: combina una imagen de fondo con un degradado oscuro. */
+.hero {
+    min-height: 720px;
+    color: white;
+    position: relative;
+    background-image: linear-gradient(90deg, #15110edd, #15110e66), url('../imagenes/portada/nosotros.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+/* Barra de navegación: distribuye el logotipo, los enlaces y el botón. */
+.navbar {
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff38;
+    gap: 20px
+}
+
+/* Estilo tipográfico de la identidad visual. */
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    white-space: nowrap
+}
+
+.logo-icon {
+    color: var(--gold);
+    font-size: 29px;
+    margin-right: 5px
+}
+
+.logo b {
+    color: #d7a45e
+}
+
+/* Distribución horizontal de los enlaces de navegación. */
+.nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 12px;
+    color: #eee
+}
+
+.nav-links a:hover {
+    color: #e5b56f
+}
+
+/* Estilo del botón de navegación. */
+.nav-button {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid #d7a45e;
+    padding: 11px 15px;
+    color: #f1c17d
+}
+
+.nav-button span {
+    margin-left: 10px
+}
+
+/* Espaciado superior del contenido de portada. */
+.hero-content {
+    padding-top: 115px
+}
+
+/* Texto introductorio pequeño que identifica cada sección. */
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    margin-bottom: 18px
+}
+
+/* Tipografía común de los encabezados. */
+h1,
+h2,
+h3 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.08
+}
+
+/* Tamaño adaptable del título principal. */
+h1 {
+    font-size: clamp(54px, 8vw, 94px);
+    max-width: 720px
+}
+
+h1 em,
+h2 em {
+    font-style: normal;
+    color: #d7a45e
+}
+
+/* Descripción introductoria de la portada. */
+.hero-text {
+    max-width: 460px;
+    color: #e0d9d0;
+    font-size: 14px;
+    margin: 25px 0 30px
+}
+
+/* Botón principal de acción con transición visual. */
+.button {
+    display: inline-block;
+    background: var(--gold);
+    color: #211810;
+    padding: 14px 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    cursor: pointer;
+    transition: .25s
+}
+
+.button span {
+    margin-left: 18px
+}
+
+/* Efecto al pasar el cursor: cambia el fondo, eleva el botón y agrega sombra. */
+.button:hover {
+    background: #e2b675;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #0003
+}
+
+/* Información ubicada en la parte inferior de la portada. */
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #e4d7c7
+}
+
+/* Espaciado vertical general de las secciones. */
+.section {
+    padding-block: 100px
+}
+
+/* Sección Nosotros: distribuye la imagen y el texto en dos columnas. */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 85px;
+    align-items: center
+}
+
+/* Contenedor de la fotografía de presentación. */
+.about-photo {
+    height: 480px;
+    position: relative
+}
+
+.about-photo img {
+    filter: saturate(.65)
+}
+
+/* Etiqueta superpuesta sobre la fotografía. */
+.photo-label {
+    position: absolute;
+    bottom: 22px;
+    right: -15px;
+    background: var(--gold);
+    color: #fff;
+    padding: 17px 22px;
+    font: 700 16px 'Playfair Display';
+    letter-spacing: 1px
+}
+
+/* Tamaño adaptable de los títulos de sección. */
+.about-text h2,
+.section-title h2,
+.contact h2 {
+    font-size: clamp(42px, 5.5vw, 64px);
+    margin-bottom: 23px
+}
+
+.about-text>p:not(.eyebrow) {
+    font-size: 13px;
+    color: #6e6861;
+    margin-bottom: 15px
+}
+
+/* Enlace destacado con borde inferior. */
+.under-link {
+    display: inline-block;
+    margin-top: 17px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 7px
+}
+
+.under-link span {
+    color: var(--gold);
+    margin-left: 10px
+}
+
+/* Sección de productos con fondo oscuro. */
+.products {
+    background: #211d1a;
+    color: #fff
+}
+
+/* Distribución del título y la descripción de sección. */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 35px;
+    margin-bottom: 42px
+}
+
+.section-title h2 {
+    margin: 0
+}
+
+.section-title>p {
+    max-width: 350px;
+    color: #bcb4aa;
+    font-size: 12px
+}
+
+.products .section-title h2 em,
+.contact h2 em {
+    color: #d7a45e
+}
+
+/* Cuadrícula de productos organizada en tres columnas. */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px
+}
+
+/* Fondo de cada tarjeta de producto. */
+.product-card {
+    background: #302a25
+}
+
+/* Contenedor de imagen con recorte del contenido excedente. */
+.product-image {
+    height: 235px;
+    position: relative;
+    overflow: hidden
+}
+
+.product-image img {
+    transition: .4s;
+    filter: saturate(.75)
+}
+
+/* Amplía la imagen y recupera su saturación al pasar el cursor. */
+.product-card:hover img {
+    transform: scale(1.06);
+    filter: saturate(1)
+}
+
+.product-image>span {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--gold);
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 10px
+}
+
+/* Espaciado interior de la información del producto. */
+.product-info {
+    padding: 23px
+}
+
+/* Etiqueta de categoría del producto. */
+.category {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #d7a45e
+}
+
+.product-info h3 {
+    font-size: 23px;
+    margin: 7px 0 10px
+}
+
+.product-info>p:not(.category) {
+    font-size: 11px;
+    color: #c3bbb1;
+    min-height: 54px
+}
+
+/* Distribuye el precio y el enlace en la parte inferior de la tarjeta. */
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #ffffff28;
+    padding-top: 15px;
+    margin-top: 17px
+}
+
+.product-bottom strong {
+    font: 700 22px 'Playfair Display';
+    color: #e0b477
+}
+
+.product-bottom a {
+    font-size: 10px;
+    color: #e0b477
+}
+
+/* Estilo de las notas complementarias. */
+.note {
+    font-size: 9px;
+    color: #aaa197;
+    margin-top: 15px
+}
+
+/* Sección de servicios. */
+.services {
+    padding-bottom: 85px
+}
+
+/* Distribuye los servicios en tres columnas. */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px
+}
+
+/* Tarjeta de servicio con borde inferior dorado y sombra. */
+.service-card {
+    background: #fff;
+    padding: 27px;
+    display: flex;
+    gap: 20px;
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 8px 24px #3327190b
+}
+
+.service-card>span {
+    font: 700 25px 'Playfair Display';
+    color: var(--gold)
+}
+
+.service-card h3 {
+    font-size: 21px;
+    margin-bottom: 10px
+}
+
+.service-card p {
+    font-size: 11px;
+    color: var(--muted)
+}
+
+/* Sección de galería fotográfica. */
+.gallery {
+    background: #e9e2d7
+}
+
+/* Organiza las fotografías en tres columnas de diferente ancho. */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 15px;
+    height: 270px
+}
+
+.gallery-grid img {
+    filter: saturate(.7);
+    transition: .3s
+}
+
+/* Recupera la saturación de la fotografía al pasar el cursor. */
+.gallery-grid img:hover {
+    filter: saturate(1)
+}
+
+/* Sección de contacto con fondo oscuro. */
+.contact {
+    background: #211d1a;
+    color: white;
+    padding-block: 90px
+}
+
+/* Distribuye la introducción y los datos de contacto en dos columnas. */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px
+}
+
+.contact-intro {
+    font-size: 13px;
+    color: #c4bbb0;
+    max-width: 370px
+}
+
+/* Organiza los datos de contacto. */
+.contact-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px
+}
+
+/* Alinea el icono con la información de contacto. */
+.contact-item {
+    display: flex;
+    gap: 14px
+}
+
+.contact-list {
+    font-style: normal
+}
+
+/* Define las dimensiones y el filtro de color de los iconos. */
+.contact-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    object-fit: contain;
+    filter: invert(70%) sepia(40%) saturate(600%)
+}
+
+.contact-item small {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #d7a45e
+}
+
+.contact-item p {
+    font-size: 11px;
+    margin: 5px 0
+}
+
+.contact-item a {
+    font-size: 10px;
+    color: #e1b77d
+}
+
+/* Distribuye los enlaces de redes sociales. */
+.socials {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 25px;
+    border-top: 1px solid #ffffff30;
+    padding-top: 20px
+}
+
+.socials a {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #e1b77d
+}
+
+/* Pie de página: establece colores y espaciado. */
+.footer {
+    background: #171411;
+    color: #bcb4aa;
+    padding: 24px 0
+}
+
+/* Alinea los elementos del pie de página. */
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px
+}
+
+.footer .logo {
+    color: white;
+    font-size: 19px
+}
+
+.footer p,
+.footer small {
+    font-size: 10px
+}
+
+/* Diseño adaptable para tabletas: reduce las separaciones entre elementos. */
+@media(min-width:768px) and (max-width:1023px) {
+    .nav-links {
+        gap: 14px
+    }
+
+    .about {
+        gap: 45px
+    }
+
+    .contact-layout {
+        gap: 40px
+    }
+}
+
+/* Diseño adaptable para móviles: reorganiza columnas, navegación, imágenes y textos. */
+@media(max-width:767px) {
+    .container {
+        width: calc(100% - 36px)
+    }
+
+    .section {
+        padding-block: 70px
+    }
+
+    .navbar {
+        height: auto;
+        min-height: 78px;
+        flex-wrap: wrap;
+        padding-block: 14px;
+        gap: 12px
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        gap: 20px;
+        padding: 4px 0
+    }
+
+    .nav-links a {
+        white-space: nowrap;
+        font-size: 11px
+    }
+
+    .nav-button {
+        font-size: 9px;
+        padding: 9px
+    }
+
+    .hero {
+        min-height: 680px;
+        background-position: 60% center
+    }
+
+    .hero-content {
+        padding-top: 100px
+    }
+
+    h1 {
+        font-size: clamp(50px, 13vw, 72px)
+    }
+
+    .hero-text {
+        font-size: 12px;
+        max-width: 350px
+    }
+
+    .hero-bottom {
+        font-size: 8px;
+        letter-spacing: 1px
+    }
+
+    .about,
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 38px
+    }
+
+    .about-photo {
+        height: 320px;
+        margin-right: 12px
+    }
+
+    .section-title {
+        display: block
+    }
+
+    .section-title>p {
+        margin-top: 18px
+    }
+
+    .product-grid,
+    .service-grid {
+        grid-template-columns: 1fr
+    }
+
+    .product-image {
+        height: 240px
+    }
+
+    .service-card {
+        padding: 22px
+    }
+
+    .gallery-grid {
+        height: auto;
+        grid-template-columns: 1fr 1fr
+    }
+
+    .gallery-grid img {
+        height: 180px
+    }
+
+    .gallery-grid img:first-child {
+        grid-column: 1/-1;
+        height: 210px
+    }
+
+    .contact-list {
+        gap: 24px 15px
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start
+    }
+}
+
+/* Ajustes adicionales para pantallas pequeñas. */
+@media(max-width:420px) {
+    .contact-list {
+        grid-template-columns: 1fr
+    }
+
+    .socials {
+        grid-column: auto
+    }
+
+    .hero-bottom {
+        bottom: 15px
+    }
+}
