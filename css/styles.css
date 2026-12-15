@@ -540,7 +540,7 @@ h2 em {
 .footer small {
     font-size: 10px
 }
-
+/* Diseño responsive para tablets y dispositivos móviles */
 /* Diseño adaptable para tabletas: reduce las separaciones entre elementos. */
 @media(min-width:768px) and (max-width:1023px) {
     .nav-links {
