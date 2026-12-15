@@ -58,7 +58,7 @@ img {
     background-position: center;
     background-size: cover;
 }
-
+/* Flexbox para organizar los elementos del menú de navegación */
 /* Barra de navegación: distribuye el logotipo, los enlaces y el botón. */
 .navbar {
     height: 88px;
